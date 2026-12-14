@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oteam · 多智能体 AI 工作台｜一条命令，快捷安装</title>
+  <meta name="description" content="oteam 是面向团队的多智能体 AI 工作台：统一接入 pi、codex、opencode 与主流大模型，内置技能库、知识库、MCP 和用量治理，沙箱隔离，支持开源自托管。Node.js 20+ 下运行 npx -y @oteam-ai/oteam 即可快捷安装。">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://oteam.ai/">
+  <link rel="alternate" hreflang="zh-CN" href="https://oteam.ai/">
+  <link rel="alternate" hreflang="en" href="https://oteam.ai/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://oteam.ai/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/brand/oteam-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="oteam">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://oteam.ai/">
+  <meta property="og:title" content="oteam · 一条命令，快捷安装">
+  <meta property="og:description" content="面向团队的多智能体 AI 工作台。一条命令 npx -y @oteam-ai/oteam 即可快捷安装；内置技能库、知识库、MCP 和用量治理，沙箱隔离，支持开源自托管。">
+  <meta property="og:image" content="https://oteam.ai/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="oteam — 让 AI 在企业里真干活">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="oteam · 一条命令，快捷安装">
+  <meta name="twitter:description" content="面向团队的多智能体 AI 工作台。开源、私有部署、沙箱隔离，一条命令即可快捷安装。">
+  <meta name="twitter:image" content="https://oteam.ai/assets/img/og.png">
+  <meta name="twitter:image:alt" content="oteam — 让 AI 在企业里真干活">
+
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var queryLang = new URLSearchParams(window.location.search).get('lang');
+        var storedLang = window.localStorage.getItem('oteam_lang');
+        if (queryLang === 'en' || (!queryLang && storedLang === 'en')) {
+          root.lang = 'en';
+          root.classList.add('i18n-loading');
+        }
+      } catch (error) { /* private mode or very old browser */ }
+      window.setTimeout(function () {
+        root.classList.remove('i18n-loading');
+        if (!root.classList.contains('i18n-ready')) root.lang = 'zh-CN';
+      }, 2500);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "oteam",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareRequirements": "Node.js >= 20",
+      "description": "面向团队的多智能体 AI 工作台，内置技能库、知识库、MCP 与用量治理，支持沙箱隔离与私有部署；Node.js 20+ 下运行 npx -y @oteam-ai/oteam 即可快捷安装。",
+      "url": "https://oteam.ai/",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "featureList": [
+        "一条命令快捷安装",
+        "多智能体工作台",
+        "技能库与团队共享",
+        "可溯源知识库",
+        "MCP 工具接入",
+        "用量与额度治理",
+        "沙箱隔离"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- icon sprite -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 3h4v4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 4.2a3.5 3.5 0 0 1 0 6.6M20 20v-1.5a4 4 0 0 0-2.5-3.7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="oteam 首页">
+        <img src="assets/brand/oteam-logo-primary.svg" alt="oteam" width="925" height="268">
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#product">产品</a>
+        <a href="#capabilities">能力</a>
+        <a href="#security">安全</a>
+        <a href="#deploy">快捷安装</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button class="lang-switch__btn is-active" type="button" data-lang="zh" aria-pressed="true" lang="zh">中</button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <a class="nav-gh" href="https://github.com/oteam-ai/oteam" target="_blank" rel="noopener" aria-label="在 GitHub 查看 oteam 源码">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn--dark btn--sm" href="#deploy">
+          快捷安装
+          <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="移动端导航">
+        <a href="#product"><span>产品</span><span class="mono">01</span></a>
+        <a href="#capabilities"><span>能力</span><span class="mono">02</span></a>
+        <a href="#security"><span>安全</span><span class="mono">03</span></a>
+        <a href="#deploy"><span>快捷安装</span><span class="mono">04</span></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--dark" href="#deploy">快捷安装 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="mobile-menu__gh" href="https://github.com/oteam-ai/oteam" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> 在 GitHub 查看源码
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="menu-backdrop" id="menu-backdrop" hidden aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="shell hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            开源 · 私有部署 · 多智能体
+          </p>
+          <h1 id="hero-title" class="display hero__title">
+            让 AI 在企业里<br><span class="marker">真干活</span>。
+          </h1>
+          <p class="hero__lede">
+            oteam 是面向团队的多智能体工作台。统一接入 pi、codex、opencode 与主流大模型，
+            内置技能库、知识库、MCP 和用量治理——AI 不只是回答问题，而是把活干完。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--dark" href="#deploy">
+              快捷安装
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/oteam-ai/oteam" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              查看源码
+            </a>
+          </div>
+
+          <div class="quick-install">
+            <div class="quick-install__top">
+              <span class="label"><span class="label__dot dot--mint"></span>快捷安装</span>
+              <span class="quick-install__req mono">Node.js 20+</span>
+            </div>
+            <div class="quick-install__cmd">
+              <span class="quick-install__prompt mono" aria-hidden="true">$</span>
+              <code id="quick-install-command">npx -y @oteam-ai/oteam</code>
+              <button class="copy-btn copy-btn--light" type="button" data-copy-target="quick-install-command" data-copy-kind="install" aria-label="复制安装命令">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+            <p class="quick-install__note">首次运行自动安装依赖、生成 Prisma 客户端并初始化数据库，然后打开 http://localhost:5080。</p>
+          </div>
+
+          <ul class="hero__meta">
+            <li><span class="dot dot--mint" aria-hidden="true"></span>MIT 许可</li>
+            <li><span class="dot dot--azure" aria-hidden="true"></span>数据自主存储</li>
+            <li><span class="dot dot--coral" aria-hidden="true"></span>沙箱隔离</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="orbit" data-parallax>
+            <span class="orbit__glow orbit__glow--a"></span>
+            <span class="orbit__glow orbit__glow--b"></span>
+            <svg class="orbit__svg" viewBox="0 0 640 640" fill="none">
+              <circle class="orbit__dash" cx="320" cy="320" r="292"/>
+              <circle class="orbit__thin" cx="320" cy="320" r="244"/>
+              <circle class="orbit__thin" cx="320" cy="320" r="176"/>
+              <g class="orbit__spin">
+                <circle class="orbit__sat" cx="320" cy="28" r="5"/>
+              </g>
+              <g stroke-width="22" stroke-linecap="round">
+                <path d="M271.7 93.1A232 232 0 0 1 368.3 93.1" stroke="#FF5A5F"/>
+                <path d="M546.9 271.8A232 232 0 0 1 546.9 368.2" stroke="#FFB020"/>
+                <path d="M368.3 546.9A232 232 0 0 1 271.7 546.9" stroke="#12CE86"/>
+                <path d="M93.1 368.2A232 232 0 0 1 93.1 271.8" stroke="#2E7DFF"/>
+              </g>
+            </svg>
+
+            <div class="orbit__core">
+              <img src="assets/brand/oteam-mark.svg" alt="" width="196" height="196">
+              <span class="orbit__core-label mono">4 AGENTS<br>1 TEAM</span>
+            </div>
+
+            <div class="orbit__node orbit__node--a">
+              <span class="dot dot--coral"></span>
+              <b>pi</b><small>编码 · 执行</small>
+            </div>
+            <div class="orbit__node orbit__node--b">
+              <span class="dot dot--amber"></span>
+              <b>codex</b><small>审查 · 重构</small>
+            </div>
+            <div class="orbit__node orbit__node--c">
+              <span class="dot dot--mint"></span>
+              <b>Skills</b><small>方法 · 复用</small>
+            </div>
+            <div class="orbit__node orbit__node--d">
+              <span class="dot dot--azure"></span>
+              <b>MCP</b><small>工具 · 连接</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHOT -->
+    <section class="product" id="product" aria-labelledby="product-title">
+      <div class="shell">
+        <div class="product__head reveal">
+          <div>
+            <p class="label"><span class="label__dot dot--coral"></span>THE WORKSPACE</p>
+            <h2 id="product-title" class="h3">一条指令，从理解到交付。</h2>
+          </div>
+          <p class="product__head-note">
+            工具调用、文件改动与测试结果全程可见。<br>
+            需要时，agent 会停下来等你批准。<br>
+            <span class="product__disclaimer">界面为产品示意</span>
+          </p>
+        </div>
+
+        <div class="workspace reveal" aria-hidden="true">
+          <div class="workspace__bar">
+            <span class="workspace__dots"><i></i><i></i><i></i></span>
+            <span class="workspace__addr">oteam.local / 支付重构 / 支付模块鉴权改造</span>
+            <span class="workspace__live"><span class="pulse"></span>SSE 已连接</span>
+          </div>
+          <div class="workspace__app">
+            <aside class="ws-side">
+              <div class="ws-brand">
+                <img src="assets/brand/oteam-mark.svg" alt="" width="196" height="196">
+                <span>team</span>
+              </div>
+              <div class="ws-new"><svg class="icon"><use href="#i-plus"/></svg>新对话</div>
+              <nav class="ws-nav">
+                <span class="is-active"><svg class="icon"><use href="#i-sparkle"/></svg>聊天</span>
+                <span><svg class="icon"><use href="#i-layers"/></svg>技能</span>
+                <span><svg class="icon"><use href="#i-file"/></svg>知识库</span>
+                <span><svg class="icon"><use href="#i-server"/></svg>MCP</span>
+                <span><svg class="icon"><use href="#i-chart"/></svg>用量</span>
+              </nav>
+              <p class="ws-label">工作区</p>
+              <div class="ws-tree">
+                <span class="is-open"><svg class="icon"><use href="#i-folder"/></svg>支付重构</span>
+                <span class="is-active"><svg class="icon"><use href="#i-file"/></svg>鉴权改造</span>
+                <span><svg class="icon"><use href="#i-file"/></svg>退款流程排查</span>
+                <span class="is-open"><svg class="icon"><use href="#i-folder"/></svg>风控中台</span>
+                <span class="is-open"><svg class="icon"><use href="#i-folder"/></svg>数据平台</span>
+              </div>
+              <div class="ws-usage">
+                <div class="ws-usage__head"><span class="mono">本月用量</span><b>62%</b></div>
+                <span class="ws-usage__bar"><i></i></span>
+                <span class="ws-usage__meta">1.24M / 2M tokens</span>
+              </div>
+              <div class="ws-user">
+                <span class="ws-avatar">L</span>
+                <span>lin<small>产品研发</small></span>
+                <span class="ws-user-dot"></span>
+              </div>
+            </aside>
+
+            <div class="ws-main">
+              <div class="ws-top">
+                <div class="ws-title">
+                  <h3>支付模块鉴权改造</h3>
+                  <span class="chip"><span class="dot dot--coral"></span>pi</span>
+                  <span class="chip">workspace-write</span>
+                </div>
+                <div class="ws-top-right">
+                  <span class="chip chip--ghost">DeepSeek V3.2</span>
+                  <span class="ws-avatars"><i>L</i><i>W</i><i>Z</i></span>
+                </div>
+              </div>
+
+              <div class="ws-thread">
+                <div class="msg msg--user">
+                  把支付模块的鉴权改成 JWT，补上单元测试，跑通之后再整理一份 PR 说明。
+                </div>
+
+                <div class="msg msg--ai">
+                  <div class="msg__head">
+                    <img src="assets/brand/oteam-mark.svg" alt="" width="196" height="196">
+                    <b>pi</b>
+                    <span>正在工作 · 18s</span>
+                    <span class="msg__badge">工具调用</span>
+                  </div>
+
+                  <div class="trace">
+                    <div class="trace__row trace__row--done">
+                      <span class="trace__icon"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span>读取 <b>payment.service.ts</b></span>
+                      <span class="trace__meta mono">3 ms</span>
+                    </div>
+                    <div class="trace__row trace__row--done">
+                      <span class="trace__icon"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span>编辑 3 个文件</span>
+                      <span class="trace__meta mono">+128 −42</span>
+                    </div>
+                    <div class="trace__row trace__row--run">
+                      <span class="trace__icon"><span class="spinner"></span></span>
+                      <span>运行 <b>pnpm test</b></span>
+                      <span class="trace__meta mono">24 / 86</span>
+                    </div>
+                    <div class="trace__row trace__row--wait">
+                      <span class="trace__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+                      <span>等待批准：修改 <b>prisma/schema.prisma</b></span>
+                      <span class="trace__actions"><button type="button" tabindex="-1">允许一次</button><button type="button" tabindex="-1">拒绝</button></span>
+                    </div>
+                  </div>
+
+                  <div class="diff">
+                    <div class="diff__file"><svg class="icon"><use href="#i-file"/></svg>src/modules/payment/payment.service.ts</div>
+                    <pre><code><span class="diff__meta">@@ -18,7 +18,9 @@ export class PaymentService {</span>
+<span class="diff__del">- const ok = await this.verifyToken(token);</span>
+<span class="diff__add">+ const payload = await this.jwt.verifyAsync(token, {</span>
+<span class="diff__add">+   secret: this.config.get('PAYMENT_JWT_SECRET'),</span>
+<span class="diff__add">+ });</span>
+<span class="diff__ctx">  if (!payload.scope.includes('payment')) {</span>
+<span class="diff__ctx">    throw new ForbiddenException();</span></code></pre>
+                  </div>
+
+                  <p class="msg__text">
+                    已完成 JWT 校验替换，并补上 6 条边界用例。测试跑完后我会生成 PR 说明。
+                  </p>
+
+                  <div class="ws-files">
+                    <span><svg class="icon"><use href="#i-file"/></svg>payment.service.ts</span>
+                    <span><svg class="icon"><use href="#i-file"/></svg>auth.guard.ts</span>
+                    <span><svg class="icon"><use href="#i-file"/></svg>payment.spec.ts</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-composer">
+                <div class="ws-composer__input">把改动整理成 PR 说明，附上影响范围<span class="caret"></span></div>
+                <div class="ws-composer__tools">
+                  <span class="chip chip--ghost"><svg class="icon"><use href="#i-lock"/></svg>工作区写入</span>
+                  <span class="chip chip--ghost">DeepSeek V3.2</span>
+                  <span class="chip chip--ghost">技能 2</span>
+                  <span class="ws-send"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROVIDERS -->
+    <section class="providers" aria-labelledby="providers-title">
+      <div class="shell providers__head reveal">
+        <p class="label"><span class="label__dot dot--azure"></span>MODEL PROVIDERS</p>
+        <div class="providers__head-row">
+          <h2 id="providers-title" class="h4">一个工作台，接上你正在用的模型。</h2>
+          <div class="providers__aside">
+            <p>OpenAI 兼容即可接入，密钥与调用留在你自己的服务器。</p>
+            <button class="marquee-toggle" type="button" aria-pressed="false" aria-controls="provider-track">
+              <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+              <span>暂停轮播</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" role="group" aria-label="已接入的模型供应商">
+        <div class="marquee__track" id="provider-track">
+          <div class="marquee__group">
+            <span class="provider"><img src="assets/providers/openai.png" alt="" loading="lazy"><span class="provider__name">OpenAI</span></span>
+            <span class="provider"><img src="assets/providers/anthropic.png" alt="" loading="lazy"><span class="provider__name">Anthropic</span></span>
+            <span class="provider"><img src="assets/providers/gemini.png" alt="" loading="lazy"><span class="provider__name">Gemini</span></span>
+            <span class="provider"><img src="assets/providers/deepseek.png" alt="" loading="lazy"><span class="provider__name">DeepSeek</span></span>
+            <span class="provider"><img src="assets/providers/dashscope.png" alt="" loading="lazy"><span class="provider__name">阿里云百炼</span></span>
+            <span class="provider"><img src="assets/providers/moonshot.webp" alt="" loading="lazy"><span class="provider__name">Moonshot</span></span>
+            <span class="provider"><img src="assets/providers/zhipu.png" alt="" loading="lazy"><span class="provider__name">智谱 AI</span></span>
+            <span class="provider"><img src="assets/providers/minimax.png" alt="" loading="lazy"><span class="provider__name">MiniMax</span></span>
+            <span class="provider"><img src="assets/providers/groq.png" alt="" loading="lazy"><span class="provider__name">Groq</span></span>
+            <span class="provider"><img src="assets/providers/openrouter.png" alt="" loading="lazy"><span class="provider__name">OpenRouter</span></span>
+            <span class="provider"><img src="assets/providers/ollama.png" alt="" loading="lazy"><span class="provider__name">Ollama</span></span>
+            <span class="provider"><img src="assets/providers/modelscope.png" alt="" loading="lazy"><span class="provider__name">ModelScope</span></span>
+            <span class="provider"><img src="assets/providers/silicon.png" alt="" loading="lazy"><span class="provider__name">硅基流动</span></span>
+            <span class="provider"><img src="assets/providers/volces.svg" alt="" loading="lazy"><span class="provider__name">火山引擎</span></span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span class="provider"><img src="assets/providers/openai.png" alt="" loading="lazy"><span class="provider__name">OpenAI</span></span>
+            <span class="provider"><img src="assets/providers/anthropic.png" alt="" loading="lazy"><span class="provider__name">Anthropic</span></span>
+            <span class="provider"><img src="assets/providers/gemini.png" alt="" loading="lazy"><span class="provider__name">Gemini</span></span>
+            <span class="provider"><img src="assets/providers/deepseek.png" alt="" loading="lazy"><span class="provider__name">DeepSeek</span></span>
+            <span class="provider"><img src="assets/providers/dashscope.png" alt="" loading="lazy"><span class="provider__name">阿里云百炼</span></span>
+            <span class="provider"><img src="assets/providers/moonshot.webp" alt="" loading="lazy"><span class="provider__name">Moonshot</span></span>
+            <span class="provider"><img src="assets/providers/zhipu.png" alt="" loading="lazy"><span class="provider__name">智谱 AI</span></span>
+            <span class="provider"><img src="assets/providers/minimax.png" alt="" loading="lazy"><span class="provider__name">MiniMax</span></span>
+            <span class="provider"><img src="assets/providers/groq.png" alt="" loading="lazy"><span class="provider__name">Groq</span></span>
+            <span class="provider"><img src="assets/providers/openrouter.png" alt="" loading="lazy"><span class="provider__name">OpenRouter</span></span>
+            <span class="provider"><img src="assets/providers/ollama.png" alt="" loading="lazy"><span class="provider__name">Ollama</span></span>
+            <span class="provider"><img src="assets/providers/modelscope.png" alt="" loading="lazy"><span class="provider__name">ModelScope</span></span>
+            <span class="provider"><img src="assets/providers/silicon.png" alt="" loading="lazy"><span class="provider__name">硅基流动</span></span>
+            <span class="provider"><img src="assets/providers/volces.svg" alt="" loading="lazy"><span class="provider__name">火山引擎</span></span>
+          </div>
+        </div>
+        <div class="marquee__fade marquee__fade--l" aria-hidden="true"></div>
+        <div class="marquee__fade marquee__fade--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- FOUR COLORS -->
+    <section class="colors" aria-labelledby="colors-title">
+      <div class="shell">
+        <div class="colors__head">
+          <div class="reveal">
+            <p class="label"><span class="label__dot dot--amber"></span>FOUR COLORS. ONE TEAM.</p>
+            <h2 id="colors-title" class="display h2">四色成环，<br>一体成队。</h2>
+          </div>
+          <div class="colors__intro reveal">
+            <p>
+              四种颜色分别代表活力、创造、成长与信任。四个独立的个体彼此留白、彼此支撑，
+              围成一个没有起点与终点的圆。
+            </p>
+            <p class="colors__note">四种角色，同一个工作区。</p>
+          </div>
+        </div>
+
+        <ol class="pillars">
+          <li class="pillar reveal" style="--i:0">
+            <span class="pillar__num mono">01</span>
+            <span class="pillar__arc" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M22 58a30 30 0 0 1 26-30" stroke="#FF5A5F"/></svg></span>
+            <h3>智能体 <span class="mono">AGENTS</span></h3>
+            <p>pi、codex、opencode 各展所长。写代码、查资料、跑测试，不同角色在同一工作区里接力。</p>
+            <span class="pillar__color" style="--c:#FF5A5F">珊瑚红</span>
+          </li>
+          <li class="pillar reveal" style="--i:1">
+            <span class="pillar__num mono">02</span>
+            <span class="pillar__arc" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M70 22a30 30 0 0 1 6 42" stroke="#FFB020"/></svg></span>
+            <h3>技能 <span class="mono">SKILLS</span></h3>
+            <p>把团队的方法论写成技能。市场安装、同事共享、按 agent 或本轮对话启用，一次沉淀，全队复用。</p>
+            <span class="pillar__color" style="--c:#FFB020">阳光黄</span>
+          </li>
+          <li class="pillar reveal" style="--i:2">
+            <span class="pillar__num mono">03</span>
+            <span class="pillar__arc" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M74 58a30 30 0 0 1-26 30" stroke="#12CE86"/></svg></span>
+            <h3>知识 <span class="mono">KNOWLEDGE</span></h3>
+            <p>上传 PDF、Word、Markdown 或代码，生成可溯源的答案。每个结论，都能回到原文页码。</p>
+            <span class="pillar__color" style="--c:#12CE86">薄荷绿</span>
+          </li>
+          <li class="pillar reveal" style="--i:3">
+            <span class="pillar__num mono">04</span>
+            <span class="pillar__arc" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 38a30 30 0 0 1 26-30" stroke="#2E7DFF"/></svg></span>
+            <h3>工具 <span class="mono">MCP</span></h3>
+            <p>用 MCP 连接数据库、代码托管与内部系统。工具接口统一管理，团队共享，按需启用。</p>
+            <span class="pillar__color" style="--c:#2E7DFF">电光蓝</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="shell">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="label"><span class="label__dot dot--mint"></span>CAPABILITIES</p>
+            <h2 id="capabilities-title" class="display h2">对话只是入口，<br>真正干活的是工作流。</h2>
+          </div>
+          <p class="section-head__note reveal">
+            技能、知识库、MCP 与用量治理，共用同一个工作区、同一套权限。
+          </p>
+        </div>
+
+        <div class="console reveal" data-tabs>
+          <div class="console__rail" role="tablist" aria-label="产品能力" aria-orientation="vertical">
+            <button class="tab is-active" type="button" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="true" tabindex="0" data-tab="skills">
+              <span class="tab__num mono">01</span>
+              <span class="tab__body"><b>技能库</b><small>把团队方法论，写成可复用指令。</small></span>
+              <span class="tab__ind" aria-hidden="true"></span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-knowledge" aria-controls="panel-knowledge" aria-selected="false" tabindex="-1" data-tab="knowledge">
+              <span class="tab__num mono">02</span>
+              <span class="tab__body"><b>知识库</b><small>让每份文档，都能被引用。</small></span>
+              <span class="tab__ind" aria-hidden="true"></span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" data-tab="mcp">
+              <span class="tab__num mono">03</span>
+              <span class="tab__body"><b>MCP</b><small>把 AI 接到真实系统上。</small></span>
+              <span class="tab__ind" aria-hidden="true"></span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-usage" aria-controls="panel-usage" aria-selected="false" tabindex="-1" data-tab="usage">
+              <span class="tab__num mono">04</span>
+              <span class="tab__body"><b>用量治理</b><small>谁用了多少，一清二楚。</small></span>
+              <span class="tab__ind" aria-hidden="true"></span>
+            </button>
+            <div class="console__rail-foot">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              所有能力共用同一套沙箱与权限
+            </div>
+          </div>
+
+          <div class="console__stage">
+            <!-- SKILLS -->
+            <section class="panel is-active" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" data-panel="skills">
+              <div class="mock mock--skills" aria-hidden="true">
+                <div class="mock__head">
+                  <div><b>技能库</b><span class="mock__sub">市场 · 团队 · 我的</span></div>
+                  <span class="mock-search"><svg class="icon"><use href="#i-search"/></svg>搜索技能</span>
+                </div>
+                <div class="mock-tabs"><span class="is-active">技能市场</span><span>团队技能</span><span>我的</span></div>
+                <div class="skill-grid">
+                  <article class="skill-card">
+                    <span class="skill-card__icon" style="--c:#FF5A5F">评</span>
+                    <h4>代码评审助手</h4>
+                    <p>按团队规范逐行检查，输出可执行的修改建议。</p>
+                    <div class="skill-card__foot"><span class="mono">1.2k 安装</span><span class="mini-btn is-done"><svg class="icon"><use href="#i-check"/></svg>已安装</span></div>
+                  </article>
+                  <article class="skill-card">
+                    <span class="skill-card__icon" style="--c:#FFB020">周</span>
+                    <h4>周报生成</h4>
+                    <p>汇总本周会话与代码改动，生成团队周报。</p>
+                    <div class="skill-card__foot"><span class="mono">团队 8 人已装</span><span class="mini-btn">安装</span></div>
+                  </article>
+                  <article class="skill-card">
+                    <span class="skill-card__icon" style="--c:#12CE86">迁</span>
+                    <h4>数据库迁移检查</h4>
+                    <p>识别破坏性变更，生成回滚与双写方案。</p>
+                    <div class="skill-card__foot"><span class="mono">官方技能</span><span class="mini-btn">安装</span></div>
+                  </article>
+                </div>
+                <div class="mock__foot">
+                  <span class="avatar-stack"><i>L</i><i>W</i><i>Z</i><i>+9</i></span>
+                  <span>团队 12 人正在使用，1 个技能已全局发布给 pi</span>
+                </div>
+              </div>
+              <ul class="facts">
+                <li><svg class="icon"><use href="#i-check"/></svg>兼容 Agent Skills 规范的 SKILL.md</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>市场、团队、我的三种来源</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>按 agent 预置，或按本轮对话临时启用</li>
+              </ul>
+            </section>
+
+            <!-- KNOWLEDGE -->
+            <section class="panel" id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" data-panel="knowledge" hidden>
+              <div class="mock mock--knowledge" aria-hidden="true">
+                <div class="mock__head">
+                  <div><b>知识库</b><span class="mock__sub">团队可见</span></div>
+                  <span class="mock-search"><svg class="icon"><use href="#i-search"/></svg>搜索知识库</span>
+                </div>
+                <div class="kb-grid">
+                  <div class="kb-docs">
+                    <div class="kb-doc is-ready">
+                      <svg class="icon"><use href="#i-file"/></svg>
+                      <span>退款政策 v3.pdf<small>32 页 · 就绪</small></span>
+                      <span class="dot dot--mint"></span>
+                    </div>
+                    <div class="kb-doc is-ready">
+                      <svg class="icon"><use href="#i-file"/></svg>
+                      <span>产品手册.pdf<small>148 页 · 就绪</small></span>
+                      <span class="dot dot--mint"></span>
+                    </div>
+                    <div class="kb-doc is-busy">
+                      <svg class="icon"><use href="#i-file"/></svg>
+                      <span>接口规范.md<small>索引中 · 64%</small></span>
+                      <span class="spinner"></span>
+                    </div>
+                    <div class="kb-doc is-ready">
+                      <svg class="icon"><use href="#i-file"/></svg>
+                      <span>售后 SOP.docx<small>21 页 · 就绪</small></span>
+                      <span class="dot dot--mint"></span>
+                    </div>
+                  </div>
+                  <div class="kb-test">
+                    <p class="kb-test__label mono">RETRIEVAL TEST</p>
+                    <p class="kb-test__q">退款申请的 SLA 是多久？</p>
+                    <div class="kb-evidence">
+                      <div class="kb-evidence__head"><span>证据 · 3 页 · 412 ms</span><span class="mono">第 12 页</span></div>
+                      <p>「普通退款申请应在 <mark>2 个工作日内</mark>完成审核，原路退回最长 7 个工作日……」</p>
+                      <div class="kb-evidence__src"><svg class="icon"><use href="#i-file"/></svg>退款政策 v3.pdf</div>
+                    </div>
+                    <div class="kb-chips"><span>第 12 页</span><span>第 13 页</span><span>第 27 页</span></div>
+                  </div>
+                </div>
+              </div>
+              <ul class="facts">
+                <li><svg class="icon"><use href="#i-check"/></svg>PDF、Word、Markdown 与代码文件</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>层级化索引，回答附带页码证据</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>私有或团队可见，按范围检索</li>
+              </ul>
+            </section>
+
+            <!-- MCP -->
+            <section class="panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" data-panel="mcp" hidden>
+              <div class="mock mock--mcp" aria-hidden="true">
+                <div class="mock__head">
+                  <div><b>MCP</b><span class="mock__sub">我的服务器</span></div>
+                  <span class="mini-btn mini-btn--dark"><svg class="icon"><use href="#i-plus"/></svg>新建</span>
+                </div>
+                <div class="mcp-list">
+                  <div class="mcp-row">
+                    <span class="mcp-icon" style="--c:#2E7DFF"><svg class="icon"><use href="#i-github"/></svg></span>
+                    <span class="mcp-meta"><b>GitHub</b><small>26 个工具 · 连接正常</small></span>
+                    <span class="mcp-tag">团队</span>
+                    <span class="toggle is-on" role="presentation"><i></i></span>
+                  </div>
+                  <div class="mcp-row">
+                    <span class="mcp-icon" style="--c:#12CE86"><svg class="icon"><use href="#i-database"/></svg></span>
+                    <span class="mcp-meta"><b>PostgreSQL</b><small>9 个工具 · 只读</small></span>
+                    <span class="mcp-tag">我的</span>
+                    <span class="toggle is-on" role="presentation"><i></i></span>
+                  </div>
+                  <div class="mcp-row">
+                    <span class="mcp-icon" style="--c:#FFB020"><svg class="icon"><use href="#i-server"/></svg></span>
+                    <span class="mcp-meta"><b>内部知识 API</b><small>4 个工具 · 连接测试通过</small></span>
+                    <span class="mcp-tag">团队</span>
+                    <span class="toggle is-on" role="presentation"><i></i></span>
+                  </div>
+                  <div class="mcp-row">
+                    <span class="mcp-icon" style="--c:#FF5A5F"><svg class="icon"><use href="#i-cpu"/></svg></span>
+                    <span class="mcp-meta"><b>浏览器自动化</b><small>12 个工具 · 已停用</small></span>
+                    <span class="mcp-tag">我的</span>
+                    <span class="toggle" role="presentation"><i></i></span>
+                  </div>
+                </div>
+                <div class="mcp-tools">
+                  <span class="mono">已启用工具</span>
+                  <span class="mcp-tool">create_pull_request</span>
+                  <span class="mcp-tool">search_issues</span>
+                  <span class="mcp-tool">query</span>
+                  <span class="mcp-tool">+ 38</span>
+                </div>
+                <div class="mock__foot">
+                  <span class="status-pill"><span class="dot dot--mint"></span>连接测试通过</span>
+                  <span>39 个工具对 pi 与 codex 可用</span>
+                </div>
+              </div>
+              <ul class="facts">
+                <li><svg class="icon"><use href="#i-check"/></svg>MCP 市场、团队、我的三层来源</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>密钥值不回显，连接可测</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>工具级启停，按 agent 生效</li>
+              </ul>
+            </section>
+
+            <!-- USAGE -->
+            <section class="panel" id="panel-usage" role="tabpanel" aria-labelledby="tab-usage" data-panel="usage" hidden>
+              <div class="mock mock--usage" aria-hidden="true">
+                <div class="mock__head">
+                  <div><b>用量治理</b><span class="mock__sub">本月</span></div>
+                  <span class="mock-search">近 30 天 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </div>
+                <div class="usage-stats">
+                  <div class="usage-stat"><span class="mono">总 TOKEN</span><b>1.24M</b><small>较上月 +12%</small></div>
+                  <div class="usage-stat"><span class="mono">月度额度</span><b>62%</b><small>已用 1.24M / 2M</small></div>
+                  <div class="usage-stat"><span class="mono">活跃成员</span><b>18</b><small>3 位今日有调用</small></div>
+                </div>
+                <div class="usage-chart">
+                  <div class="usage-chart__bars">
+                    <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:52%"></i><i style="--h:78%"></i><i style="--h:63%"></i><i style="--h:88%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:76%"></i><i style="--h:64%"></i><i style="--h:84%"></i>
+                  </div>
+                  <div class="usage-chart__axis mono"><span>11-21</span><span>11-28</span><span>12-04</span></div>
+                </div>
+                <div class="usage-rows">
+                  <div class="usage-row"><span class="avatar-stack"><i>L</i></span><span>lin</span><span class="mono">486K</span><span class="usage-bar"><i style="--w:78%"></i></span></div>
+                  <div class="usage-row"><span class="avatar-stack"><i>W</i></span><span>wang</span><span class="mono">372K</span><span class="usage-bar"><i style="--w:60%"></i></span></div>
+                  <div class="usage-row"><span class="avatar-stack"><i>Z</i></span><span>zhao</span><span class="mono">211K</span><span class="usage-bar"><i style="--w:34%"></i></span></div>
+                </div>
+                <div class="usage-perms">
+                  <span class="mono">权限模式</span>
+                  <span class="perm">只读</span>
+                  <span class="perm is-on">工作区写入</span>
+                  <span class="perm">沙箱完全访问</span>
+                </div>
+              </div>
+              <ul class="facts">
+                <li><svg class="icon"><use href="#i-check"/></svg>按人员、供应商、模型统计</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>自然月重置的用户额度</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>权限模式与工具审批</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <p class="console__disclaimer reveal">以上界面为功能示意，实际以产品为准。</p>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="security" id="security" aria-labelledby="security-title">
+      <div class="security__glow" aria-hidden="true"></div>
+      <div class="shell">
+        <div class="security__head">
+          <div class="reveal">
+            <p class="label label--light"><span class="label__dot dot--mint"></span>ISOLATION BY DEFAULT</p>
+            <h2 id="security-title" class="display h2">默认不信任，<br>才敢放进内网。</h2>
+          </div>
+          <p class="security__lede reveal">
+            oteam 面向互不信任的多用户部署。在 Linux 上，agent 的每一次工具调用都发生在
+            沙箱边界内，而不是你的宿主机上。
+          </p>
+        </div>
+
+        <div class="security__grid">
+          <div class="diagram reveal" role="img" aria-label="沙箱隔离结构示意：agent 进程在沙箱内运行，仅挂载当前用户目录与私有临时目录；其他用户目录、宿主密钥、运行时配置与宿主系统均不可见">
+            <div class="diagram__host">
+              <span class="diagram__host-label mono">HOST · 宿主机</span>
+              <div class="diagram__sandbox">
+                <div class="diagram__sandbox-head">
+                  <span><span class="dot dot--mint"></span>bwrap / docker 沙箱</span>
+                  <span class="diagram__status mono">已隔离</span>
+                </div>
+                <div class="diagram__agent">
+                  <span class="diagram__agent-icon"><svg class="icon"><use href="#i-cpu"/></svg></span>
+                  <div><b>agent 进程</b><small>工具调用在此执行</small></div>
+                  <span class="pulse"></span>
+                </div>
+                <div class="diagram__mounts">
+                  <span class="mount"><svg class="icon"><use href="#i-folder"/></svg><b>/workspace</b><small>当前用户目录</small></span>
+                  <span class="mount"><svg class="icon"><use href="#i-lock"/></svg><b>/tmp</b><small>私有 tmpfs</small></span>
+                </div>
+                <div class="diagram__net"><span class="dot dot--amber"></span>网络默认放开，可按需关闭</div>
+              </div>
+              <div class="diagram__blocked">
+                <span class="blocked"><svg class="icon"><use href="#i-x"/></svg>其他用户目录</span>
+                <span class="blocked"><svg class="icon"><use href="#i-x"/></svg>宿主密钥 / .env</span>
+                <span class="blocked"><svg class="icon"><use href="#i-x"/></svg>.runtime/models.json</span>
+                <span class="blocked"><svg class="icon"><use href="#i-x"/></svg>宿主 /etc 与进程</span>
+              </div>
+              <div class="diagram__note">
+                <svg class="icon"><use href="#i-shield"/></svg>
+                沙箱不可用时直接拒绝执行 —— fail closed
+              </div>
+            </div>
+          </div>
+
+          <ul class="guardrails">
+            <li class="reveal">
+              <span class="guardrails__num mono">01</span>
+              <div><h3>环境白名单</h3><p>子进程环境从零构造。DATABASE_URL、*_KEY、*_TOKEN 等宿主密钥一律不传入。</p></div>
+            </li>
+            <li class="reveal">
+              <span class="guardrails__num mono">02</span>
+              <div><h3>每用户边界</h3><p>仅挂载该用户的 oteam 目录与私有 /tmp；其他用户的数据与 runtime 配置不可见。</p></div>
+            </li>
+            <li class="reveal">
+              <span class="guardrails__num mono">03</span>
+              <div><h3>纵深校验</h3><p>文件读写经 realpath 与软链接拒绝；数据目录 0700、数据库 0600。</p></div>
+            </li>
+            <li class="reveal">
+              <span class="guardrails__num mono">04</span>
+              <div><h3>平台策略</h3><p>Linux 默认 bwrap；需要更强隔离时切换 Docker；Host 模式仅限本地开发。</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="backends">
+          <article class="backend reveal">
+            <div class="backend__head"><span class="backend__icon"><svg class="icon"><use href="#i-lock"/></svg></span><span class="pill pill--mint">默认</span></div>
+            <h3>bwrap</h3>
+            <p>用户命名空间隔离，只挂载用户目录。毫秒级启动，性能接近原生。</p>
+            <div class="backend__meta"><span>Linux</span><span>安全 高</span><span>性能 原生</span></div>
+          </article>
+          <article class="backend reveal">
+            <div class="backend__head"><span class="backend__icon"><svg class="icon"><use href="#i-layers"/></svg></span><span class="pill">强隔离</span></div>
+            <h3>Docker</h3>
+            <p>每个会话独立容器，文件系统、进程与网络完全隔离。</p>
+            <div class="backend__meta"><span>全平台</span><span>安全 高</span><span>开销 中</span></div>
+          </article>
+          <article class="backend reveal">
+            <div class="backend__head"><span class="backend__icon"><svg class="icon"><use href="#i-terminal"/></svg></span><span class="pill pill--warn">仅本地</span></div>
+            <h3>Host</h3>
+            <p>无隔离直接运行。开箱即用，适合单用户本机开发，切勿对外提供服务。</p>
+            <div class="backend__meta"><span>全平台</span><span>安全 低</span><span>性能 原生</span></div>
+          </article>
+        </div>
+        <p class="security__footnote reveal">
+          macOS / Windows 默认以 Host 后端运行，仅适合单用户本地使用。多用户部署请使用 Linux + bwrap，或 Docker 后端。
+        </p>
+      </div>
+    </section>
+
+    <!-- DEPLOY -->
+    <section class="deploy" id="deploy" aria-labelledby="deploy-title">
+      <div class="shell">
+        <div class="deploy__grid">
+          <div class="deploy__copy">
+            <div class="reveal">
+              <p class="label"><span class="label__dot dot--coral"></span>QUICK INSTALL</p>
+              <h2 id="deploy-title" class="display h2">快捷安装，<br>一条命令就够了。</h2>
+              <p class="deploy__lede">
+                不必克隆源码或手动安装依赖。Node.js 20+ 下运行一条命令，
+                首次启动会自动完成初始化，数据保存在 ~/.oteam。
+              </p>
+            </div>
+            <ol class="steps">
+              <li class="reveal">
+                <span class="steps__num mono">01</span>
+                <div><h3>准备环境</h3><p>Node.js 20+（自带 npm / npx）。多用户部署使用 Linux，并准备 bwrap 或 Docker。</p></div>
+              </li>
+              <li class="reveal">
+                <span class="steps__num mono">02</span>
+                <div><h3>运行安装命令</h3><p>执行 npx -y @oteam-ai/oteam。首次运行自动安装依赖、生成 Prisma 客户端并初始化数据库，同时创建 oteam 命令。</p></div>
+              </li>
+              <li class="reveal">
+                <span class="steps__num mono">03</span>
+                <div><h3>启动并访问</h3><p>浏览器打开 http://localhost:5080。之后用 oteam start / daemon / stop / status 管理服务。</p></div>
+              </li>
+            </ol>
+            <div class="deploy__actions reveal">
+              <a class="btn btn--dark" href="https://github.com/oteam-ai/oteam#quick-install" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+                阅读安装文档
+              </a>
+              <a class="text-link" href="https://github.com/oteam-ai/oteam#build-from-source" target="_blank" rel="noopener">
+                从源码构建 <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal-wrap reveal">
+            <div class="terminal">
+              <div class="terminal__bar">
+                <span class="terminal__dots"><i></i><i></i><i></i></span>
+                <span class="terminal__title mono">bash — 快捷安装</span>
+                <button class="copy-btn" type="button" data-copy-target="deploy-commands" aria-label="复制部署命令">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <pre class="terminal__code" id="deploy-commands"><code><span class="t-comment"># 一条命令，快捷安装并启动</span>
+<span class="t-prompt">$</span> npx -y @oteam-ai/oteam
+<span class="t-ok">▲ web</span>  http://localhost:5080
+<span class="t-ok">▲ api</span>  http://localhost:5081
+
+<span class="t-comment"># 后台常驻 / 查看状态 / 升级</span>
+<span class="t-prompt">$</span> oteam daemon
+<span class="t-prompt">$</span> oteam status
+<span class="t-prompt">$</span> oteam update</code></pre>
+              <div class="terminal__foot">
+                <span><span class="dot dot--mint"></span>数据目录 ~/.oteam</span>
+                <span>首次运行自动初始化</span>
+              </div>
+            </div>
+
+            <div class="arch">
+              <div class="arch__item"><span class="mono">WEB</span><b>Next.js 15</b><small>React 19 · Vercel AI SDK</small></div>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <div class="arch__item"><span class="mono">API</span><b>NestJS</b><small>SSE · WebSocket</small></div>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <div class="arch__item"><span class="mono">DATA</span><b>Prisma + SQLite</b><small>单文件 · 可备份</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__rings" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="shell cta__inner">
+        <p class="label label--light reveal"><span class="label__dot dot--coral"></span>GET STARTED</p>
+        <h2 id="cta-title" class="display cta__title reveal">把 AI 团队，<br>装进你的内网。</h2>
+        <p class="cta__lede reveal">开源、可审计、可私有部署。一条命令，第一位 agent 现在就能上岗。</p>
+        <div class="cta__actions reveal">
+          <a class="btn btn--light" href="#deploy">
+            快捷安装
+            <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--outline-light" href="https://github.com/oteam-ai/oteam" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+            在 GitHub 查看源码
+          </a>
+        </div>
+        <p class="cta__note mono">MIT LICENSE · SELF-HOSTED · ONE-COMMAND INSTALL</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#top" aria-label="oteam 首页"><img src="assets/brand/oteam-logo-reversed.svg" alt="oteam" width="925" height="268" loading="lazy"></a>
+          <p>让 AI 在企业里真干活。</p>
+          <span class="footer__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <nav class="footer__cols" aria-label="页脚导航">
+          <div>
+            <h3>产品</h3>
+            <a href="#product">工作台</a>
+            <a href="#capabilities">技能与知识库</a>
+            <a href="#capabilities">MCP</a>
+            <a href="#capabilities">用量治理</a>
+          </div>
+          <div>
+            <h3>开发者</h3>
+            <a href="https://github.com/oteam-ai/oteam" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/oteam-ai/oteam#quick-install" target="_blank" rel="noopener">安装文档</a>
+            <a href="https://github.com/oteam-ai/oteam/blob/main/docs/security-isolation.md" target="_blank" rel="noopener">安全架构</a>
+            <a href="https://github.com/oteam-ai/oteam/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+          </div>
+          <div>
+            <h3>关于</h3>
+            <a href="https://oteam.ai" target="_blank" rel="noopener">oteam.ai</a>
+            <a href="https://github.com/oteam-ai/oteam/issues" target="_blank" rel="noopener">问题反馈</a>
+            <a href="https://github.com/oteam-ai/oteam/tree/main/brand" target="_blank" rel="noopener">品牌资产</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 oteam.ai</p>
+        <p class="footer__tag">四色成环，一体成队。</p>
+        <p class="mono">MADE FOR TEAMS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
